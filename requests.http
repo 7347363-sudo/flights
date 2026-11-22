@@ -1,0 +1,24 @@
+### 1. Усі рейси (200 OK)
+GET http://localhost:8080/flights
+
+### 2. Рейс за id (200 OK)
+GET http://localhost:8080/flights/1
+
+### 3. Неіснуючий рейс (404 Not Found)
+GET http://localhost:8080/flights/999
+
+### 4. Створити рейс (201 Created)
+POST http://localhost:8080/flights
+Content-Type: application/json
+
+{
+  "flightNumber": "PS777",
+  "departure": "Odesa",
+  "arrival": "Vienna",
+  "departureDateTime": "2026-12-10T09:00:00",
+  "arrivalDateTime": "2026-12-10T11:30:00",
+  "price": 150.00
+}
+
+### 5. Видалити рейс (204 No Content)
+DELETE http://localhost:8080/flights/2

@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Flights API - Lab 6",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "1. GET all flights (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/flights" }
+    },
+    {
+      "name": "2. GET flight by id (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/flights/1" }
+    },
+    {
+      "name": "3. GET unknown flight (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/flights/999" }
+    },
+    {
+      "name": "4. POST create flight (201)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"flightNumber\": \"PS777\",\n  \"departure\": \"Odesa\",\n  \"arrival\": \"Vienna\",\n  \"departureDateTime\": \"2026-12-10T09:00:00\",\n  \"arrivalDateTime\": \"2026-12-10T11:30:00\",\n  \"price\": 150.00\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/flights"
+      }
+    },
+    {
+      "name": "5. DELETE flight (204)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/flights/2" }
+    },
+    {
+      "name": "6. GET all flights after changes (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/flights" }
+    }
+  ]
+}
